@@ -17,7 +17,7 @@ JetBrains Marketplace signing is designed to ensure that plugins are not modifie
 The current project provides a predefined plugin signing configuration that lets you sign and publish your plugin from the Continuous Integration (CI) and local environments.
 All the configuration related to the signing should be provided using [environment variables](#environment-variables).
 
-To find out how to generate signing certificates, check the [Plugin Signing][docs:plugin-signing] section in the IntelliJ Platform Plugin SDK documentation.
+To find out how to generate signing certificates, check the [Plugin Signing](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html?from=IJPluginTemplate) section in the IntelliJ Platform Plugin SDK documentation.
 
 ## Publishing the plugin
 
