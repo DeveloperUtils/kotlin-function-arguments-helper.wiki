@@ -33,7 +33,7 @@ You can get that token in your JetBrains Marketplace profile dashboard in the [M
 > Before using the automated deployment process, it is necessary to manually create a new plugin in JetBrains Marketplace to specify options like the license, repository URL, etc.
 > Please follow the [Publishing a Plugin][docs:publishing] instructions.
 
-### Environment variables
+## Environment variables
 
 Some values used for the Gradle configuration shouldn't be stored in files to avoid publishing them to the Version Control System.
 
