@@ -33,3 +33,23 @@ You can get that token in your JetBrains Marketplace profile dashboard in the [M
 > Before using the automated deployment process, it is necessary to manually create a new plugin in JetBrains Marketplace to specify options like the license, repository URL, etc.
 > Please follow the [Publishing a Plugin][docs:publishing] instructions.
 
+### Environment variables
+
+Some values used for the Gradle configuration shouldn't be stored in files to avoid publishing them to the Version Control System.
+
+To avoid that, environment variables are introduced, which can be provided within the *Run/Debug Configuration* within the IDE, or on the CI – like for GitHub: `⚙️ Settings > Secrets`.
+
+Environment variables used by the current project are related to the [plugin signing](#plugin-signing) and [publishing](#publishing-the-plugin).
+
+| Environment variable name | Description                                                                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PRIVATE_KEY`             | Certificate private key, should contain: <code>-----BEGIN ENCRYPTED PRIVATE KEY-----<br/>...<br/>-----END ENCRYPTED PRIVATE KEY-----</code> |
+| `PRIVATE_KEY_PASSWORD`    | Password used for encrypting the certificate file.                                                                                          |
+| `CERTIFICATE_CHAIN`       | Certificate chain, should contain: <code>-----BEGIN CERTIFICATE-----<br/>...<br/>-----END CERTIFICATE----</code>                            |
+| `PUBLISH_TOKEN`           | Publishing token generated in your JetBrains Marketplace profile dashboard.                                                                 |
+
+For more details on how to generate proper values, check the relevant sections mentioned above.
+
+To configure GitHub secret environment variables, go to the `⚙️ Settings > Secrets` section of your project repository:
+
+![Settings > Secrets](https://github.com/JetBrains/intellij-platform-plugin-template/blob/main/.github/readme/settings-secrets.png)
